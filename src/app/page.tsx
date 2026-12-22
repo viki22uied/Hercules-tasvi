@@ -7,7 +7,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { AppLogo } from '@/components/common/AppLogo';
 import { ArrowRight } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
-import { useMemo } from 'react';
+import { Suspense, useMemo } from 'react';
 
 const translations: Record<string, Record<string, string>> = {
   'Hercules Finance AI': { hi: 'हरक्यूलिस फाइनेंस एआई', mr: 'हरक्यूलिस फायनान्स एआय' },
@@ -26,7 +26,7 @@ const translations: Record<string, Record<string, string>> = {
 };
 
 
-export default function LandingPage() {
+function LandingContent() {
   const heroImage = PlaceHolderImages.find((img) => img.id === 'hero');
   const searchParams = useSearchParams();
   const lang = searchParams.get('lang') || 'en';
@@ -135,5 +135,13 @@ export default function LandingPage() {
         </div>
       </footer>
     </div>
+  );
+}
+
+export default function LandingPage() {
+  return (
+    <Suspense>
+      <LandingContent />
+    </Suspense>
   );
 }
